@@ -138,6 +138,21 @@ ubpf_is_valid_instruction(const struct ebpf_inst insts, char ** errmsg);
 
 /* The various JIT targets.  */
 
+// riscv64
+struct ubpf_jit_result
+ubpf_translate_riscv64(struct ubpf_vm* vm, uint8_t* buffer, size_t* size, enum JitMode jit_mode);
+bool
+ubpf_jit_update_dispatcher_riscv64(
+    struct ubpf_vm* vm, external_function_dispatcher_t new_dispatcher, uint8_t* buffer, size_t size, uint32_t offset);
+bool
+ubpf_jit_update_helper_riscv64(
+    struct ubpf_vm* vm,
+    extended_external_helper_t new_helper,
+    unsigned int idx,
+    uint8_t* buffer,
+    size_t size,
+    uint32_t offset);
+
 // arm64
 struct ubpf_jit_result
 ubpf_translate_arm64(struct ubpf_vm* vm, uint8_t* buffer, size_t* size, enum JitMode jit_mode);
